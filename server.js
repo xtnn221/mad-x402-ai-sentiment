@@ -13,8 +13,8 @@ app.use(paymentMiddleware(
   YOUR_WALLET,
   {
     'GET /api/sentiment': {
-      price: '0.005',
-      network: 'base-sepolia',
+      price: '0.002',
+      network: 'base',
       config: { description: 'AI Sentiment API - Mad from Fort Worth 🔥' }
     }
   }
