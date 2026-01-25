@@ -1,20 +1,16 @@
 {
-  "name": "ai-money-api",
+  "name": "mad-x402-ai-sentiment",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Paid AI Sentiment API using x402 - Mad Fort Worth",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@x402/core": "^2.2.0",
-    "@x402/evm": "^2.2.0",
-    "@x402/express": "^2.2.0",
-    "axios": "^1.13.2",
+    "express": "^4.18.2",
     "cors": "^2.8.5",
-    "express": "^5.2.1"
-  }
+    "x402-express": "^1.0.0"
+  },
+  "author": "Mad Fort Worth",
+  "license": "MIT"
 }
