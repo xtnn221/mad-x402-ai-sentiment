@@ -23,8 +23,15 @@ app.use(paymentMiddleware(
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy 🚀', creator: 'Mad Fort Worth' });
 });
-
+// Welcome page for root URL (no more 404)
 app.get('/api/sentiment', (req, res) => {
+res.send(`
+<h1>Mad's x402 AI Sentiment API</h1>
+    <p>Pay 0.005 USDC on real Base mainnet for real-time AI/crypto sentiment data.</p>
+    <p>Test endpoint: <a href="/api/sentiment?topic=Bitcoin">/api/sentiment?topic=Bitcoin</a></p>
+    <p>Registered on <a href="https://x402scan.com">x402scan</a></p>
+  `);
+});
   const topic = req.query.topic || 'AI';
   const moods = ['Super Bullish 🚀', 'Bullish 😄', 'Neutral ⚖️', 'Bearish 😢', 'Super Bearish 💀'];
   const sentiment = moods[Math.floor(Math.random() * moods.length)];
