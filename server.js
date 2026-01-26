@@ -9,7 +9,7 @@ app.use(express.json());
 // Your real wallet address (Base mainnet)
 const YOUR_WALLET = '0x424E07bA01F8860C35E0a8cd54F66278E42Daaca';
 
-// Apply x402 payment middleware only to protected routes
+// Apply x402 paywall to protected route
 app.use(paymentMiddleware(
   YOUR_WALLET,
   {
@@ -21,7 +21,7 @@ app.use(paymentMiddleware(
   }
 ));
 
-// Free health check endpoint
+// Free health check
 app.get('/health', (req, res) => {
   res.json({ 
     status: 'healthy 🚀', 
@@ -34,8 +34,7 @@ app.get('/', (req, res) => {
   res.send(`
     <h1>Mad's x402 AI Sentiment API</h1>
     <p>Pay 0.005 USDC on real Base mainnet for real-time AI/crypto sentiment data.</p>
-    <p>Test it: <a href="/api/sentiment?topic=Bitcoin">/api/sentiment?topic=Bitcoin</a></p>
-    <p>Registered on <a href="https://x402scan.com">x402scan</a></p>
+    <p>Test endpoint: <a href="/api/sentiment?topic=Bitcoin">/api/sentiment?topic=Bitcoin</a></p>
   `);
 });
 
@@ -53,11 +52,11 @@ app.get('/api/sentiment', (req, res) => {
   });
 });
 
-// Start the server
+// Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`API running on port ${PORT}`);
-  console.log(`Free health check: http://localhost:${PORT}/health`);
-  console.log(`Paid endpoint (402): http://localhost:${PORT}/api/sentiment`);
-  console.log(`Welcome page: http://localhost:${PORT}/`);
+  console.log(`Free: http://localhost:${PORT}/health`);
+  console.log(`Paid (402): http://localhost:${PORT}/api/sentiment`);
+  console.log(`Root welcome: http://localhost:${PORT}/`);
 });
